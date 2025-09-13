@@ -1,0 +1,340 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %} Gold Chain | Pulse Jewellery {% endblock %}
+
+{% block content %}
+<style>
+/* Center page content */
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  font-family: Arial, sans-serif;
+}
+
+/* Product Details */
+.product-details {
+  display: flex;
+  gap: 40px;
+  margin: 40px 0;
+}
+
+.product-image img {
+  width: 350px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.product-info {
+  flex: 1;
+}
+
+.product-info h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.product-info h2 {
+  font-size: 22px;
+  color: #444;
+  margin-bottom: 20px;
+}
+
+.quantity {
+  margin-bottom: 20px;
+}
+
+.quantity label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity-controls button {
+  padding: 5px 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.quantity-controls input {
+  width: 40px;
+  text-align: center;
+}
+
+.actions {
+  margin: 20px 0;
+}
+
+.actions button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 10px;
+  font-size: 14px;
+}
+
+.actions .wishlist {
+  background: #555;
+  color: #fff;
+}
+
+.actions .cart {
+  background: #222;
+  color: #fff;
+}
+
+.meta {
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+.meta strong {
+  margin-right: 8px;
+}
+
+.price-breakup {
+  margin-top: 20px;
+}
+
+.price-breakup .dropdown {
+  background: #eee;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+.price-table {
+  margin-top: 15px;
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.price-table div {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.price-table strong {
+  font-weight: bold;
+}
+
+/* Product Details Section */
+.product-details-section {
+  margin: 40px 0;
+}
+
+.product-details-section h2 {
+  margin-bottom: 20px;
+}
+
+.info-grid {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.info-card {
+  flex: 1;
+  padding: 20px;
+  border: 1px solid #d4af37;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.info-card h3 {
+  margin-bottom: 15px;
+  font-size: 16px;
+  text-align: center;
+  color: #333;
+}
+
+.info-card p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.info-card strong {
+  color: #444;
+}
+
+/* Custom Form */
+.custom-form-card {
+  padding: 20px;
+  border: 1px solid #d4af37;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.custom-form-card h3 {
+  margin-bottom: 20px;
+  text-align: center;
+  color: #333;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.send-btn {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background: #d4af37;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.send-btn:hover {
+  background: #b8942e;
+}
+</style>
+
+<div class="page-container">
+
+  <!-- Product Image + Info -->
+  <div class="product-details">
+    <div class="product-image">
+      <img src="{% static 'gold chain-light.jpg' %}" alt="Gold Chain">
+    </div>
+
+    <div class="product-info">
+      <h1>Gold Chain</h1>
+      <h2>₹7319</h2>
+
+      <!-- Quantity Selector -->
+      <div class="quantity">
+        <label>Quantity</label>
+        <div class="quantity-controls">
+          <button>-</button>
+          <input type="text" value="1" readonly>
+          <button>+</button>
+        </div>
+      </div>
+
+      <!-- Wishlist & Cart -->
+      <div class="actions">
+        <button class="wishlist">Add to Wishlist</button>
+        <button class="cart">Add to Cart</button>
+      </div>
+
+      <!-- SKU -->
+      <div class="meta">
+        <strong>SKU:</strong> <span>0989</span>
+      </div>
+
+      <!-- Category -->
+      <div class="meta">
+        <strong>Category:</strong> <span>Gold</span>
+      </div>
+
+      <!-- Price Breakup -->
+      <div class="price-breakup">
+        <button class="dropdown">Price Breakup ▼</button>
+        <div class="price-table">
+          <div><strong>Gold</strong> <span>₹5905.48</span></div>
+          <div><strong>Making Charges</strong> <span>₹1200.00</span></div>
+          <div><strong>GST [SGST + CGST]</strong> <span>₹213.16</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Details Section -->
+  <div class="product-details-section">
+    <h2>Product Details</h2>
+
+    <!-- Product Info Boxes -->
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Basic Information</h3>
+        <p><strong>SKU:</strong> 0989</p>
+        <p><strong>Category:</strong> GOLD</p>
+        <p><strong>Size:</strong> Type the ornament size</p>
+        <p><strong>Ornament:</strong> gold_chains</p>
+      </div>
+
+      <div class="info-card">
+        <h3>Metal Information</h3>
+        <p><strong>Gold purity:</strong> 18k</p>
+        <p><strong>Metal color:</strong> rose_gold</p>
+        <p><strong>Item Net Wt:</strong> 0.980 (gm)</p>
+      </div>
+
+      <div class="info-card">
+        <h3>Certification Details</h3>
+        <p><strong>Metal Certification:</strong> N/A</p>
+      </div>
+    </div>
+
+    <!-- Customized Product Form -->
+    <div class="custom-form-card">
+      <h3>Looking for a Customized Product?</h3>
+      <form action="#" method="post">
+        {% csrf_token %}
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="product_name">Product Name</label>
+          <input type="text" id="product_name" name="product_name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="mail">Email</label>
+          <input type="email" id="mail" name="mail" required>
+        </div>
+
+        <div class="form-group">
+          <label for="mobile">Mobile</label>
+          <input type="tel" id="mobile" name="mobile" required>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4"></textarea>
+        </div>
+
+        <button type="submit" class="send-btn">Send</button>
+      </form>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

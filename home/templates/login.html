@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Login | Pulse Jewellery{% endblock %}
+
+{% block content %}
+<style>
+  *{
+          font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+
+  }
+.login-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #888;
+  padding: 20px;
+}
+
+.login-container {
+  display: flex;
+  width: 960px;
+  height: 500px;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  background: #fcefb4;
+}
+
+.forms-wrapper {
+  width: 50%;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+.form-box {
+  display: none;
+}
+
+.form-box.active {
+  display: block;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border: none;
+  border-bottom: 1px solid #ccc;
+  background: transparent;
+  font-size: 14px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.forgot {
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+.login-image {
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.login-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0 30px 30px 0;
+}
+
+.error-list {
+  color: red;
+  margin-bottom: 15px;
+}
+</style>
+
+<section class="login-section">
+  <div class="login-container">
+
+    <div class="forms-wrapper">
+
+      <!-- LOGIN FORM -->
+      <div id="loginForm" class="form-box {% if not signup_form.errors %}active{% endif %}">
+        <h2>SUBBIAH JEWLS</h2><br>
+        <h1>Welcome Back</h1><br>
+        <p>Not registered yet? <a href="#" id="showSignup">Sign up</a></p>
+
+        {% if login_error %}
+          <p class="error-list">{{ login_error }}</p>
+        {% endif %}
+
+        {% if messages %}
+          <ul class="error-list">
+            {% for message in messages %}
+              <li>{{ message }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        <form method="POST">
+          {% csrf_token %}
+          <input type="text" name="username" placeholder="Username" required>
+          <input type="password" name="password" placeholder="Password" required>
+          <button type="submit" name="login_submit">Sign In</button>
+        </form>
+
+        <p class="forgot">
+          Forgotten your password or login details? <a href="#">Get help signing in</a>
+        </p>
+      </div>
+
+      <!-- SIGNUP FORM -->
+      <div id="signupForm" class="form-box {% if signup_form.errors %}active{% endif %}">
+        <h2>SUBBIAH JEWLS</h2>
+        <h1>Create Account</h1>
+        <p>Already have an account? <a href="#" id="showLogin">Login</a></p>
+
+        {% if signup_form.errors %}
+          <ul class="error-list">
+            {% for field in signup_form %}
+              {% for error in field.errors %}
+                <li>{{ error }}</li>
+              {% endfor %}
+            {% endfor %}
+            {% for error in signup_form.non_field_errors %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        <form method="POST">
+          {% csrf_token %}
+          <div>
+            {{ signup_form.username.label_tag }}
+            {{ signup_form.username }}
+          </div>
+          <div>
+            {{ signup_form.password1.label_tag }}
+            {{ signup_form.password1 }}
+          </div>
+          <div>
+            {{ signup_form.password2.label_tag }}
+            {{ signup_form.password2 }}
+          </div>
+          <button type="submit" name="signup_submit">Sign Up</button>
+        </form>
+      </div>
+
+    </div>
+
+    <div class="login-image">
+      <img src="{% static 'image1.jpg' %}" alt="Jewellery Image">
+    </div>
+
+  </div>
+</section>
+
+<script>
+const loginForm = document.getElementById('loginForm');
+const signupForm = document.getElementById('signupForm');
+
+document.getElementById('showSignup').addEventListener('click', function(e){
+  e.preventDefault();
+  loginForm.classList.remove('active');
+  signupForm.classList.add('active');
+});
+
+document.getElementById('showLogin').addEventListener('click', function(e){
+  e.preventDefault();
+  signupForm.classList.remove('active');
+  loginForm.classList.add('active');
+});
+</script>
+{% endblock %}

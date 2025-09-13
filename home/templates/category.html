@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %} Gold Chain | Pulse Jewellery {% endblock %}
+
+{% block content %}
+<style>
+    /* FILTER PANEL */
+
+.filter-panel {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.filter-button {
+  background: #d4af37;
+  color: #fff;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+}
+
+.filter-dropdown {
+  display: none;
+  position: absolute;
+  top: 45px;
+  left: 0;
+  background: #fff;
+  padding: 15px;
+  width: 220px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  z-index: 10;
+}
+
+.filter-panel:hover .filter-dropdown {
+  display: block;
+}
+
+.filter-dropdown h4 {
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: #333;
+}
+
+.filter-dropdown .options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.filter-dropdown .options button {
+  background: #f0f0f0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.3s;
+}
+
+.filter-dropdown .options button.selected {
+  background: #d4af37;
+  color: #fff;
+  border-color: #b8942e;
+}
+
+.filter-dropdown .actions button {
+  background: #d4af37;
+  color: #fff;
+  border: none;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 5px;
+}
+
+.filter-dropdown .actions button:hover {
+  background: #b8942e;
+}
+</style>
+<h1>shop here</h1>
+<!-- FILTER PANEL -->
+<div class="filter-panel">
+  <button class="filter-button">Filter ▼</button>
+  <div class="filter-dropdown">
+    <h4>Price</h4>
+    <div class="options" id="priceOptions">
+      <button data-value="low">Low to High</button>
+      <button data-value="high">High to Low</button>
+    </div>
+
+    <h4>Karatage</h4>
+    <div class="options" id="karatOptions">
+      <button data-value="18k">18K</button>
+      <button data-value="22k">22K</button>
+      <button data-value="24k">24K</button>
+    </div>
+
+    <div class="actions">
+      <button id="applyFilter">Apply Filter</button>
+      <button id="clearFilter">Clear Filter</button>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Cart | Pulse Jewellery{% endblock %}
+
+{% block content %}
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f6f6f6;
+    margin: 0;
+    padding: 0;
+  }
+
+  h2 {
+    text-align: center;
+    padding: 20px;
+    font-size: 28px;
+    color: #222;
+  }
+
+  .cart-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .cart-items {
+    background: #f0fefe;
+    border-radius: 12px;
+    padding: 20px;
+    flex: 2;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  }
+
+  .cart-items table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .cart-items th {
+    text-align: left;
+    padding: 12px;
+    font-size: 14px;
+    color: #222;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .cart-items td {
+    padding: 15px;
+    vertical-align: middle;
+    font-size: 15px;
+    color: #333;
+  }
+
+  .cart-items img {
+    width: 80px;
+    border-radius: 8px;
+  }
+
+  .quantity-control {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    overflow: hidden;
+    width: fit-content;
+  }
+
+  .quantity-control button {
+    padding: 5px 10px;
+    border: none;
+    background: #e9e9e9;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  .quantity-control input {
+    width: 40px;
+    text-align: center;
+    border: none;
+    outline: none;
+  }
+
+  .delete-btn {
+    cursor: pointer;
+    color: red;
+    font-size: 18px;
+  }
+
+  .cart-summary {
+    flex: 1;
+    background: #f0fefe;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  }
+
+  .cart-summary h3 {
+    margin-bottom: 10px;
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  .cart-summary p {
+    font-size: 16px;
+    margin: 5px 0;
+    color: #444;
+  }
+
+  .cart-summary button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    width: 100%;
+    font-size: 16px;
+    border: 1px solid #222;
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .cart-summary button:hover {
+    background: #222;
+    color: #fff;
+  }
+
+  .features {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 30px auto;
+    text-align: center;
+  }
+
+  .feature-box {
+    background: #f0fefe;
+    border: 1px solid #f3c84d;
+    border-radius: 12px;
+    padding: 20px;
+    width: 220px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  }
+
+  .feature-box i {
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: #111;
+  }
+
+  .feature-box p {
+    font-size: 14px;
+    margin-top: 5px;
+    color: #555;
+  }
+
+  /* Buy Now button */
+  .buy-btn {
+    margin-top: 15px;
+    padding: 12px 25px;
+    background: #28a745;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .buy-btn:hover {
+    background: #218838;
+  }
+</style>
+
+<h2>CART</h2>
+
+<div class="cart-container">
+  <!-- Cart Items -->
+  <div class="cart-items">
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Product Amount</th>
+          <th>Quantity</th>
+          <th>Total Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <img src="{% static 'gold chain-light.jpg' %}" alt="Gold Chain">
+            Gold chain - light weight
+          </td>
+          <td>₹31401</td>
+          <td>
+            <div class="quantity-control">
+              <button>-</button>
+              <input type="text" value="1">
+              <button>+</button>
+            </div>
+          </td>
+          <td>₹31400.95</td>
+          <td class="delete-btn">🗑</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Buy Now button with alert -->
+    <button class="buy-btn" onclick="alert('✅ Successfully Purchased! 🎉🛒')">
+      Buy Now
+    </button>
+  </div>
+
+  <!-- Cart Summary -->
+  <div class="cart-summary">
+    <h3>CART TOTAL</h3>
+    <p><strong>Grand Total:</strong> ₹31400.95</p>
+    <p><strong>Select an Address for Checkout</strong></p>
+    <button>Add Address</button>
+  </div>
+</div>
+
+<!-- Features -->
+<div class="features">
+  <div class="feature-box">
+    <i>🏅</i>
+    <h4>Purity Guaranteed</h4>
+    <p>on every online purchase</p>
+  </div>
+  <div class="feature-box">
+    <i>🚚</i>
+    <h4>Secure Delivery</h4>
+    <p>by our trusted partners</p>
+  </div>
+  <div class="feature-box">
+    <i>💳</i>
+    <h4>Secure Payments</h4>
+    <p>on every online purchase</p>
+  </div>
+</div>
+{% endblock %}

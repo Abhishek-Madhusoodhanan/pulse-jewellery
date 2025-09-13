@@ -1,0 +1,286 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Shop Gold - Pulse Jewellery{% endblock %}
+
+{% block content %}
+<style>
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-card img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  transition: transform 0.3s ease;
+}
+
+.product-card h4 {
+  font-size: 16px;
+  margin: 10px 0 5px;
+}
+
+.product-card p {
+  font-size: 14px;
+  color: #666;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-overlay {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.product-overlay button {
+  background: rgba(255,255,255,0.9);
+  border: none;
+  padding: 6px 10px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.3s ease;
+}
+
+.product-overlay button:hover {
+  background: #333;
+  color: #fff;
+}
+
+.product-card:hover .product-overlay {
+  opacity: 1;
+}
+
+/* FILTER PANEL */
+.filter-panel {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.filter-button {
+  background: #d4af37;
+  color: #fff;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+}
+
+.filter-dropdown {
+  display: none;
+  position: absolute;
+  top: 45px;
+  left: 0;
+  background: #fff;
+  padding: 15px;
+  width: 220px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  z-index: 10;
+}
+
+.filter-panel:hover .filter-dropdown {
+  display: block;
+}
+
+.filter-dropdown h4 {
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: #333;
+}
+
+.filter-dropdown .options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.filter-dropdown .options button {
+  background: #f0f0f0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.3s;
+}
+
+.filter-dropdown .options button.selected {
+  background: #d4af37;
+  color: #fff;
+  border-color: #b8942e;
+}
+
+.filter-dropdown .actions button {
+  background: #d4af37;
+  color: #fff;
+  border: none;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 5px;
+}
+
+.filter-dropdown .actions button:hover {
+  background: #b8942e;
+}
+</style>
+
+<!-- FILTER PANEL -->
+<div class="filter-panel">
+  <button class="filter-button">Filter ▼</button>
+  <div class="filter-dropdown">
+    <h4>Price</h4>
+    <div class="options" id="priceOptions">
+      <button data-value="low">Low to High</button>
+      <button data-value="high">High to Low</button>
+    </div>
+
+    <h4>Karatage</h4>
+    <div class="options" id="karatOptions">
+      <button data-value="18k">18K</button>
+      <button data-value="22k">22K</button>
+      <button data-value="24k">24K</button>
+    </div>
+
+    <div class="actions">
+      <button id="applyFilter">Apply Filter</button>
+      <button id="clearFilter">Clear Filter</button>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS GRID -->
+<div class="products" id="productGrid">
+  <div class="product-card" data-price="7318.64" data-karat="18k">
+    <a href="{% url 'goldchain'  %}">
+      <img src="{% static 'gold chain-light.jpg' %}" alt="Gold Chain">
+    </a>
+    <div class="product-overlay">
+      <button>❤</button>
+      <button>Add to Cart</button>
+    </div>
+    <h4>Gold chain</h4>
+    <p>₹7,318.64</p>
+  </div>
+
+  <div class="product-card" data-price="31400.95" data-karat="22k">
+    <a href="#">
+      <img src="{% static 'goldchain.jpg' %}" alt="Gold Chain Light Weight">
+    </a>
+    <div class="product-overlay">
+      <button>❤</button>
+      <button>Add to Cart</button>
+    </div>
+    <h4>Gold chain - light weight</h4>
+    <p>₹31,400.95</p>
+  </div>
+
+  <div class="product-card" data-price="19732.20" data-karat="24k">
+    <a href="#">
+      <img src="{% static 'graceful.jpg' %}" alt="Graceful Pearl Link Chain">
+    </a>
+    <div class="product-overlay">
+      <button>❤</button>
+      <button>Add to Cart</button>
+    </div>
+    <h4>Graceful Pearl Link Chain</h4>
+    <p>₹19,732.20</p>
+  </div>
+
+  <div class="product-card" data-price="28297.56" data-karat="18k">
+    <a href="#">
+      <img src="{% static 'twinkle.jpg' %}" alt="Twinkle Link Gold Chain">
+    </a>
+    <div class="product-overlay">
+      <button>❤</button>
+      <button>Add to Cart</button>
+    </div>
+    <h4>Twinkle Link Gold Chain</h4>
+    <p>₹28,297.56</p>
+  </div>
+</div>
+
+<script>
+const priceButtons = document.querySelectorAll('#priceOptions button');
+const karatButtons = document.querySelectorAll('#karatOptions button');
+let selectedPrice = '';
+let selectedKarat = '';
+
+priceButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    priceButtons.forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedPrice = btn.dataset.value;
+  });
+});
+
+karatButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    karatButtons.forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedKarat = btn.dataset.value;
+  });
+});
+
+document.getElementById('applyFilter').addEventListener('click', () => {
+  const products = document.querySelectorAll('.product-card');
+  products.forEach(p => p.style.display = 'block');
+
+  let productArray = Array.from(products);
+
+  // Filter by karat
+  if(selectedKarat) {
+    productArray.forEach(p => {
+      if(p.dataset.karat !== selectedKarat) p.style.display = 'none';
+    });
+  }
+
+  // Sort by price
+  if(selectedPrice) {
+    productArray = productArray.filter(p => p.style.display !== 'none');
+    productArray.sort((a,b) => {
+      let priceA = parseFloat(a.dataset.price);
+      let priceB = parseFloat(b.dataset.price);
+      return selectedPrice === 'low' ? priceA - priceB : priceB - priceA;
+    });
+    const grid = document.getElementById('productGrid');
+    productArray.forEach(p => grid.appendChild(p));
+  }
+});
+
+document.getElementById('clearFilter').addEventListener('click', () => {
+  selectedPrice = '';
+  selectedKarat = '';
+  priceButtons.forEach(b => b.classList.remove('selected'));
+  karatButtons.forEach(b => b.classList.remove('selected'));
+
+  document.querySelectorAll('.product-card').forEach(p => p.style.display = 'block');
+});
+</script>
+{% endblock %}

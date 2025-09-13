@@ -1,0 +1,287 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Home | Pulse Jewellery{% endblock %}
+
+{% block content %}
+<style>
+/* Hero Slider */
+.hero-slider {
+  position: relative;
+  width: 100%;
+  height: 700px;
+  overflow: hidden;
+  background: #000;
+}
+
+.slides {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 1s ease-in-out;
+}
+
+.slide {
+  flex: 0 0 100%;
+  height: 100%;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Dots */
+.dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #bbb;
+  cursor: pointer;
+}
+
+.dot.active {
+  background: #b8860b;
+}
+
+h2 {
+  text-align: center;
+  margin: 30px 0 20px;
+  letter-spacing: 1px;
+}
+
+/* Categories Section */
+.categories {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.category-card {
+  position: relative;
+  flex: 1;
+  max-width: 300px;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.category-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.category-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255,255,255,0.9);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #333;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.category-card:hover img {
+  transform: scale(1.05);
+}
+
+.category-card:hover .category-label {
+  background: #333;
+  color: #fff;
+}
+
+/* Trending Products Section */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-card img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  transition: transform 0.3s ease;
+}
+
+.product-card h4 {
+  font-size: 16px;
+  margin: 10px 0 5px;
+}
+
+.product-card p {
+  font-size: 14px;
+  color: #666;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Overlay buttons for products */
+.product-overlay {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.product-overlay button {
+  background: rgba(255,255,255,0.9);
+  border: none;
+  padding: 6px 10px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.3s ease;
+}
+
+.product-overlay button:hover {
+  background: #333;
+  color: #fff;
+}
+
+.product-card:hover .product-overlay {
+  opacity: 1;
+}
+</style>
+
+<!-- Hero Slider -->
+<section class="hero-slider">
+  <div class="slides">
+    <div class="slide"><img src="{% static 'black_friday_sale_i88gJ0K.jpg' %}" alt="Jewellery Banner 1"></div>
+    <div class="slide"><img src="{% static 'mothers_day_sale_3n7OAiJ.jpg' %}" alt="Jewellery Banner 2"></div>
+    <div class="slide"><img src="{% static 'today_sale_ABooBhN.jpg' %}" alt="Jewellery Banner 3"></div>
+  </div>
+
+  <!-- Dots -->
+  <div class="dots">
+    <div class="dot active" data-index="0"></div>
+    <div class="dot" data-index="1"></div>
+    <div class="dot" data-index="2"></div>
+  </div>
+</section>
+
+<h2>BROWSE OUR CATEGORIES</h2>
+<div class="categories">
+  <div class="category-card">
+    <img src="{% static 'Diamond_Jewellery_0cAFZWv.jpg' %}" alt="Diamond Jewelry">
+    <div class="category-label">Diamond</div>
+  </div>
+  <div class="category-card">
+    <img src="{% static 'Silver_Jewelry_Q8WzSqz.jpg' %}" alt="Silver Jewelry">
+    <div class="category-label">Silver</div>
+  </div>
+  <div class="category-card">
+    <img src="{% static 'Gold_Jewelry_pqQeUhg.jpg' %}" alt="Gold Jewelry">
+    <div class="category-label">Gold</div>
+  </div>
+</div>
+
+<h2>TOP TRENDING PRODUCTS</h2>
+<div class="products">
+  <div class="product-card">
+    <img src="{% static 'gold chain-light.jpg' %}" alt="Gold Chain">
+    <div class="product-overlay">
+      <button>❤</button>
+     <button> <a href="{% url 'cart' %}" class="cart-btn">🛒</a>Add to Cart</button>
+      
+    </div>
+    <h4>Gold chain</h4>
+    <p>₹7,318.64</p>
+  </div>
+
+  <div class="product-card">
+    <img src="{% static 'goldchain.jpg' %}" alt="Gold Chain Light Weight">
+    <div class="product-overlay">
+      <button>❤</button>
+      <button>Add to Cart</button>
+    </div>
+    <h4>Gold chain - light weight</h4>
+    <p>₹31,400.95</p>
+  </div>
+
+  <div class="product-card">
+    <img src="{% static 'graceful.jpg' %}" alt="Graceful Pearl Link Chain">
+    <div class="product-overlay">
+      <button>❤</button>
+      <button>Add to Cart</button>
+    </div>
+    <h4>Graceful Pearl Link Chain</h4>
+    <p>₹19,732.20</p>
+  </div>
+
+  <div class="product-card">
+    <img src="{% static 'twinkle.jpg' %}" alt="Twinkle Link Gold Chain">
+    <div class="product-overlay">
+      <button>❤</button>
+      <button>Add to Cart</button>
+    </div>
+    <h4>Twinkle Link Gold Chain</h4>
+    <p>₹28,297.56</p>
+  </div>
+</div>
+
+<script>
+const slides = document.querySelector(".slides");
+const dots = document.querySelectorAll(".dot");
+let index = 0;
+
+function showSlide(i) {
+  index = i;
+  slides.style.transform = `translateX(-${i * 100}%)`;
+  dots.forEach(dot => dot.classList.remove("active"));
+  dots[i].classList.add("active");
+}
+
+function nextSlide() {
+  index = (index + 1) % 3;
+  showSlide(index);
+}
+
+let slideInterval = setInterval(nextSlide, 4000);
+
+dots.forEach(dot => {
+  dot.addEventListener("click", () => {
+    clearInterval(slideInterval);
+    showSlide(dot.dataset.index);
+    slideInterval = setInterval(nextSlide, 4000);
+  });
+});
+</script>
+{% endblock %}
